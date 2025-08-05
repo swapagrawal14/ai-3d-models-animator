@@ -1,0 +1,6 @@
+{
+  "name": "AI 3D Model Animator",
+  "description": "Animate any .glb 3D model with a simple text prompt. Upload a file from your computer or use a direct .glb URL.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

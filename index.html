@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>AI 3D Model Animator</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Google+Sans+Text"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai"
+        }
+      }
+    </script>
+    <!-- Loads <model-viewer> for modern browsers: -->
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
+    ></script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="app-container">
+      <div id="control-panel">
+        <header>
+          <h1>AI 3D Animator</h1>
+          <p>Bring 3D models to life with a simple prompt.</p>
+        </header>
+
+        <div class="control-group">
+          <label for="api-key-input">Your Gemini API Key</label>
+          <p class="api-key-info">
+            Get your key from
+            <a
+              href="https://aistudio.google.com/app/apikey"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google AI Studio</a
+            >.
+          </p>
+          <div id="api-key-form" class="input-with-button">
+            <input
+              type="password"
+              id="api-key-input"
+              placeholder="Enter your Gemini API key"
+              aria-label="Gemini API Key"
+            />
+            <button id="save-api-key-btn">Save</button>
+          </div>
+          <div id="api-key-display" class="hidden">
+            <span>Using saved API Key.</span>
+            <button id="edit-api-key-btn" class="secondary small">Edit</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>1. Provide a 3D Model</label>
+          <div id="loaded-status" class="hidden"></div>
+          <label for="file-upload-input" class="file-upload-label">
+            Upload .glb file
+          </label>
+          <input
+            type="file"
+            id="file-upload-input"
+            accept=".glb"
+            class="hidden"
+          />
+
+          <div class="divider">OR</div>
+
+          <input
+            type="text"
+            id="model-url-input"
+            value="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+            placeholder="Paste a public .glb model URL"
+          />
+          <button id="load-model-btn" class="secondary">Load from URL</button>
+        </div>
+
+        <div class="control-group">
+          <label for="animation-prompt-input">2. Describe Animation</label>
+          <textarea
+            id="animation-prompt-input"
+            rows="3"
+            placeholder="First, save your API key above."
+            disabled
+          ></textarea>
+          <div class="button-group">
+            <button id="generate-animation-btn" disabled>
+              Animate
+              <div id="loader" class="hidden"></div>
+            </button>
+            <button id="download-animation-btn" class="secondary" disabled>
+              Download Animation
+            </button>
+          </div>
+        </div>
+
+        <div id="success-message" class="hidden"></div>
+        <div id="error-message" class="hidden"></div>
+      </div>
+      <div id="viewer-container">
+        <!-- The 3D viewer (<model-viewer>) will be injected here -->
+      </div>
+    </div>
+    <script type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
